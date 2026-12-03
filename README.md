@@ -7,7 +7,7 @@
 
   <p align="center">
   <img
-    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=600&color=00c6ff&center=true&vCenter=true&width=700&lines=Backend+Developer+|+Fullstack+Developer;C%23+%7C+React;Building+Ideas+Into+Reality"
+    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=600&color=00c6ff&center=true&vCenter=true&width=700&lines=Backend+Developer+|+Fullstack+Developer;C%23+%7C+React.js;Building+Ideas+Into+Reality"
     alt="Typing SVG"
   />
 </p>
@@ -23,12 +23,12 @@
 
 I'm Phúc, a Software Engineer student and aspiring Backend / Fullstack Developer based in Can Tho, Vietnam.
 
-I enjoy building practical, efficient, and maintainable web applications. My current focus is on developing strong backend foundations with **C# and ASP.NET**, while expanding my frontend skills with **React and TypeScript**.
+I enjoy building practical, efficient, and maintainable web applications. My current focus is on developing strong backend foundations with **C# and ASP.NET**, while expanding my frontend skills with **React.js and TypeScript**.
 
 I'm also interested in how modern software development workflows are evolving in the age of AI — from writing clean code and designing reliable systems to collaborating, reviewing code, and shipping real-world products.
 
 * Based in Can Tho, Vietnam
-* Currently learning C# / ASP.NET and React
+* Currently learning C# / ASP.NET and React.js
 * Interested in backend architecture, databases, and fullstack development
 * Exploring practical AI-assisted development workflows
 * Always learning, building, and improving
@@ -42,7 +42,7 @@ I'm also interested in how modern software development workflows are evolving in
 | Category | Icons | Technologies |
 |:---|:---:|:---|
 | **Backend** | <img src="https://skillicons.dev/icons?i=cs,dotnet,nodejs,expressjs&theme=dark" height="40" alt="C# .NET  NODEJS" /> | C#, .NET 10, NodeJS, Express.js |
-| **Frontend & UI** | <img src="https://skillicons.dev/icons?i=ts,react,html,css,tailwind,bootstrap&theme=dark" height="40" alt="Frontend technologies" /><br> | TypeScript, React, HTML5, CSS3, Tailwind CSS, Bootstrap |
+| **Frontend & UI** | <img src="https://skillicons.dev/icons?i=ts,React.js,html,css,tailwind,bootstrap&theme=dark" height="40" alt="Frontend technologies" /><br> | TypeScript, React.js, HTML5, CSS3, Tailwind CSS, Bootstrap |
 | **Database & Backend Services** | <img src="https://skillicons.dev/icons?i=mongodb,postgres,supabase,firebase,redis&theme=dark" height="40" alt="Database and backend services" /> | MongoDB, PostgreSQL, Supabase, Firebase, Redis |
 | **API Documentation & Testing** | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" height="36" alt="Swagger" /> <img src="https://skillicons.dev/icons?i=postman&theme=dark" height="40" alt="Postman" /> | Swagger, OpenAPI, Postman |
 | **Tools & Workflow** | <img src="https://skillicons.dev/icons?i=docker,git,github,vscode,electron&theme=dark" height="40" alt="Development tools" /> | Docker, Git, GitHub, Visual Studio Code, Electron |
@@ -70,7 +70,7 @@ I'm also interested in how modern software development workflows are evolving in
       <h3>NewsHub</h3>
       <sub>FULLSTACK · AI-POWERED</sub>
       <p>AI-powered news curation, summaries and semantic discovery.</p>
-      <sub>React · TypeScript · .NET 10 · PostgreSQL · Docker</sub><br/>
+      <sub>React.js · TypeScript · .NET 10 · PostgreSQL · Docker</sub><br/>
       <a href="https://github.com/phuctran1501/NewsHub">↗ Repository</a>
     </td>
     <td width="33%" valign="top">
@@ -80,7 +80,7 @@ I'm also interested in how modern software development workflows are evolving in
       <h3>SmartHire</h3>
       <sub>TEAM PROJECT · IN DEVELOPMENT</sub>
       <p>Recruitment platform with CV building and AI-assisted workflows.</p>
-      <sub>React · TypeScript · .NET 10 · PostgreSQL · Docker</sub><br/>
+      <sub>React.js · TypeScript · .NET 10 · PostgreSQL · Docker</sub><br/>
       <a href="https://github.com/SE-Project-CTU/smart-recruitment-app">↗ Repository</a>
     </td>
   </tr>
