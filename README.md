@@ -42,7 +42,7 @@ I'm also interested in how modern software development workflows are evolving in
 | Category | Icons | Technologies |
 |:---|:---:|:---|
 | **Backend** | <img src="https://skillicons.dev/icons?i=cs,dotnet,nodejs,expressjs&theme=dark" height="40" alt="C# .NET  NODEJS" /> | C#, .NET 10, NodeJS, Express.js |
-| **Frontend & UI** | <img src="https://skillicons.dev/icons?i=ts,React.js,html,css,tailwind,bootstrap&theme=dark" height="40" alt="Frontend technologies" /><br> | TypeScript, React.js, HTML5, CSS3, Tailwind CSS, Bootstrap |
+| **Frontend & UI** | <img src="https://skillicons.dev/icons?i=ts,react,html,css,tailwind,bootstrap&theme=dark" height="40" alt="Frontend technologies" /><br> | TypeScript, React.js, HTML5, CSS3, Tailwind CSS, Bootstrap |
 | **Database & Backend Services** | <img src="https://skillicons.dev/icons?i=mongodb,postgres,supabase,firebase,redis&theme=dark" height="40" alt="Database and backend services" /> | MongoDB, PostgreSQL, Supabase, Firebase, Redis |
 | **API Documentation & Testing** | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" height="36" alt="Swagger" /> <img src="https://skillicons.dev/icons?i=postman&theme=dark" height="40" alt="Postman" /> | Swagger, OpenAPI, Postman |
 | **Tools & Workflow** | <img src="https://skillicons.dev/icons?i=docker,git,github,vscode,electron&theme=dark" height="40" alt="Development tools" /> | Docker, Git, GitHub, Visual Studio Code, Electron |
