@@ -30,22 +30,20 @@
   <path d="M574 238H582M578 234V242" stroke="#D4D4D4" stroke-width="1.2" fill="none" />
   </g>
 
-  <!-- Top Telemetry -->
-  <text x="32" y="36" class="mono" font-size="9.5" font-weight="700" fill="#737373" letter-spacing="1.2">BLUEPRINT 01 · GEMINI AI · &lt;350MS TL;DR</text>
+  <!-- Top Tagline -->
+  <text x="32" y="36" class="mono" font-size="9.5" font-weight="700" fill="#737373" letter-spacing="1.2">GEMINI AI — &lt;350MS TL;DR</text>
   <line x1="32" y1="50" x2="558" y2="50" stroke="#E5E5E5" stroke-width="1" />
 
   <!-- Top-right Mini Monochrome Schematic -->
   
       <g transform="translate(414, 68)">
         <rect x="0" y="0" width="144" height="82" fill="#F7F7F7" stroke="#E5E5E5" stroke-width="1" />
-        <!-- Digest lines -->
         <rect x="12" y="14" width="66" height="4" fill="#000000" />
         <rect x="12" y="26" width="54" height="3" fill="#D4D4D4" />
         <rect x="12" y="36" width="60" height="3" fill="#D4D4D4" />
         <rect x="12" y="46" width="44" height="3" fill="#E5E5E5" />
         <rect x="12" y="60" width="52" height="10" fill="#000000" />
         <text x="38" y="67.5" text-anchor="middle" class="mono" font-size="6.5" font-weight="700" fill="#FFFFFF">TL;DR</text>
-        <!-- Connected AI node graph -->
         <line x1="92" y1="41" x2="118" y2="22" stroke="#D4D4D4" stroke-width="1" stroke-dasharray="2 2" class="flowDash" />
         <line x1="92" y1="41" x2="128" y2="41" stroke="#000000" stroke-width="1.2" stroke-dasharray="3 2" class="flowDash" />
         <line x1="92" y1="41" x2="118" y2="60" stroke="#D4D4D4" stroke-width="1" stroke-dasharray="2 2" class="flowDash" />
@@ -61,6 +59,6 @@
 
   <!-- Footer -->
   <line x1="32" y1="198" x2="558" y2="198" stroke="#E5E5E5" stroke-width="1" />
-  <text x="32" y="224" class="mono" font-size="9.5" fill="#737373" letter-spacing="0.7">C# · ASP.NET CORE · REACT · TS · POSTGRESQL</text>
+  <text x="32" y="224" class="mono" font-size="9.5" fill="#737373" letter-spacing="0.7">C# / ASP.NET CORE / REACT / TS / POSTGRESQL</text>
   <text x="558" y="224" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#000000" letter-spacing="1">REPO ↗</text>
 </svg>

@@ -30,8 +30,8 @@
   <path d="M574 238H582M578 234V242" stroke="#333333" stroke-width="1.2" fill="none" />
   </g>
 
-  <!-- Top Telemetry -->
-  <text x="32" y="36" class="mono" font-size="9.5" font-weight="700" fill="#737373" letter-spacing="1.2">BLUEPRINT 04 · BOUTON XOR · GAME AI</text>
+  <!-- Top Tagline -->
+  <text x="32" y="36" class="mono" font-size="9.5" font-weight="700" fill="#737373" letter-spacing="1.2">BOUTON XOR — GAME AI</text>
   <line x1="32" y1="50" x2="558" y2="50" stroke="#222222" stroke-width="1" />
 
   <!-- Top-right Mini Monochrome Schematic -->
@@ -70,6 +70,6 @@
 
   <!-- Footer -->
   <line x1="32" y1="198" x2="558" y2="198" stroke="#222222" stroke-width="1" />
-  <text x="32" y="224" class="mono" font-size="9.5" fill="#737373" letter-spacing="0.7">TYPESCRIPT · COMBINATORIAL GAME THEORY</text>
+  <text x="32" y="224" class="mono" font-size="9.5" fill="#737373" letter-spacing="0.7">TYPESCRIPT / COMBINATORIAL GAME THEORY</text>
   <text x="558" y="224" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="1">REPO ↗</text>
 </svg>

@@ -66,14 +66,13 @@ function plateFrame(w, h, p, innerPad = 14) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. HERO PLATE (1200 x 390) — Torus-Knot Spatial Lattice (p=2, q=3, 64 verts)
+// 1. HERO PLATE (1200 x 360) — Torus-Knot Spatial Lattice (p=2, q=3, 64 verts)
 // ---------------------------------------------------------------------------
 function generateTorusKnotSVG(cx, cy, scale, p) {
   const N = 64;
   const kp = 2;
   const kq = 3;
 
-  // Rotation angles for a sculptural isometric view
   const rotX = 0.58;
   const rotY = -0.45;
   const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
@@ -87,14 +86,11 @@ function generateTorusKnotSVG(cx, cy, scale, p) {
     const y0 = r * Math.sin(kp * t);
     const z0 = 0.85 * Math.sin(kq * t);
 
-    // Rotate Y
     const x1 = x0 * cosY + z0 * sinY;
     const z1 = -x0 * sinY + z0 * cosY;
-    // Rotate X
     const y2 = y0 * cosX - z1 * sinX;
     const z2 = y0 * sinX + z1 * cosX;
 
-    // Perspective projection
     const fov = 5.4;
     const depth = fov / (fov - z2);
     verts.push({
@@ -105,7 +101,6 @@ function generateTorusKnotSVG(cx, cy, scale, p) {
     });
   }
 
-  // Primary spline segments
   const edges = [];
   for (let i = 0; i < N; i++) {
     const a = verts[i];
@@ -118,7 +113,6 @@ function generateTorusKnotSVG(cx, cy, scale, p) {
     });
   }
 
-  // Cross-chord lattice struts (every vertex connected to i+5 for architectural mesh)
   const struts = [];
   for (let i = 0; i < N; i += 2) {
     const a = verts[i];
@@ -141,31 +135,28 @@ function generateTorusKnotSVG(cx, cy, scale, p) {
     })
     .join('\n      ');
 
-  // Orbital calibration rings
   return `
   <g>
-    <!-- Calibration axes -->
     <line x1="${cx - 178}" y1="${cy}" x2="${cx + 178}" y2="${cy}" stroke="${p.hairline}" stroke-width="1" stroke-dasharray="3 4" />
-    <line x1="${cx}" y1="${cy - 140}" x2="${cx}" y2="${cy + 140}" stroke="${p.hairline}" stroke-width="1" stroke-dasharray="3 4" />
-    <circle cx="${cx}" cy="${cy}" r="134" fill="none" stroke="${p.hairline}" stroke-width="1" />
-    <circle class="orbitSpin" cx="${cx}" cy="${cy}" r="146" fill="none" stroke="${p.strongLine}" stroke-width="1" stroke-dasharray="4 10" />
-    <ellipse cx="${cx}" cy="${cy}" rx="164" ry="62" fill="none" stroke="${p.hairline}" stroke-width="0.9" transform="rotate(-14 ${cx} ${cy})" />
+    <line x1="${cx}" y1="${cy - 132}" x2="${cx}" y2="${cy + 132}" stroke="${p.hairline}" stroke-width="1" stroke-dasharray="3 4" />
+    <circle cx="${cx}" cy="${cy}" r="126" fill="none" stroke="${p.hairline}" stroke-width="1" />
+    <circle class="orbitSpin" cx="${cx}" cy="${cy}" r="138" fill="none" stroke="${p.strongLine}" stroke-width="1" stroke-dasharray="4 10" />
+    <ellipse cx="${cx}" cy="${cy}" rx="156" ry="58" fill="none" stroke="${p.hairline}" stroke-width="0.9" transform="rotate(-14 ${cx} ${cy})" />
     <g class="knotFloat">
       ${struts.join('\n      ')}
       ${edges.map((e) => e.el).join('\n      ')}
       ${nodes}
     </g>
-    <!-- Axis ticks -->
-    <text x="${cx + 148}" y="${cy - 6}" class="mono" font-size="8.5" fill="${p.subtle}">+X</text>
-    <text x="${cx + 6}" y="${cy - 122}" class="mono" font-size="8.5" fill="${p.subtle}">+Y</text>
-    <text x="${cx - 170}" y="${cy - 6}" class="mono" font-size="8.5" fill="${p.subtle}">-X</text>
+    <text x="${cx + 142}" y="${cy - 6}" class="mono" font-size="8.5" fill="${p.subtle}">+X</text>
+    <text x="${cx + 6}" y="${cy - 114}" class="mono" font-size="8.5" fill="${p.subtle}">+Y</text>
+    <text x="${cx - 166}" y="${cy - 6}" class="mono" font-size="8.5" fill="${p.subtle}">-X</text>
   </g>`;
 }
 
 function buildHero(mode) {
   const p = PALETTES[mode];
   const W = 1200;
-  const H = 390;
+  const H = 360;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="PHUC TRAN — Software Engineer &amp; Backend Architect">
   <defs>
     <pattern id="heroDots_${mode}" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -196,93 +187,48 @@ function buildHero(mode) {
   </defs>
 
   ${plateFrame(W, H, p, 14)}
-  <rect x="44" y="64" width="${W - 88}" height="${H - 116}" fill="url(#heroDots_${mode})" opacity="0.55" />
+  <rect x="44" y="44" width="${W - 88}" height="${H - 92}" fill="url(#heroDots_${mode})" opacity="0.55" />
 
-  <!-- Top Telemetry Bar -->
+  <!-- Minimal Status Indicator -->
   <g>
-    <circle cx="48" cy="36" r="3.5" fill="${p.fg}" />
-    <circle class="ping" cx="48" cy="36" r="3.5" fill="none" stroke="${p.fg}" stroke-width="1.2" />
-    <text x="64" y="40" class="mono" font-size="11" font-weight="700" fill="${p.fg}" letter-spacing="1.6">01 / 05 · MONOLITH</text>
-    <text x="${W - 44}" y="40" text-anchor="end" class="mono" font-size="10.5" fill="${p.subtle}" letter-spacing="1.4">CAN THO, VN · 10.0452°N 105.7469°E</text>
-    <line x1="44" y1="58" x2="${W - 44}" y2="58" stroke="${p.hairline}" stroke-width="1" />
+    <circle cx="48" cy="70" r="3.5" fill="${p.fg}" />
+    <circle class="ping" cx="48" cy="70" r="3.5" fill="none" stroke="${p.fg}" stroke-width="1.2" />
+    <text x="64" y="74" class="mono" font-size="10.5" font-weight="500" fill="${p.subtle}" letter-spacing="1.8">AVAILABLE — CAN THO, VIETNAM</text>
   </g>
 
-  <!-- Subtle Background Index Watermark -->
-  <text x="42" y="160" class="mono" font-size="10.5" font-weight="500" fill="${p.subtle}" letter-spacing="2.2">AVAILABLE · SOFTWARE ENGINEERING @ CTU</text>
-
   <!-- Left Column: Monumental Identity -->
-  <text x="42" y="232" class="sans" font-size="88" font-weight="900" fill="${p.fg}" letter-spacing="-4.2">PHUC TRAN</text>
+  <text x="42" y="168" class="sans" font-size="88" font-weight="900" fill="${p.fg}" letter-spacing="-4.2">PHUC TRAN</text>
 
-  <text x="44" y="264" class="mono" font-size="12.5" font-weight="700" fill="${p.fg}" letter-spacing="2.4">SOFTWARE ENGINEER · BACKEND ARCHITECT</text>
-  <text x="44" y="290" class="sans" font-size="15.5" font-weight="400" fill="${p.muted}">C# / ASP.NET Core Clean Architecture · PostgreSQL · Constraint Solving · Applied AI</text>
+  <text x="44" y="204" class="mono" font-size="12.5" font-weight="700" fill="${p.fg}" letter-spacing="2.2">SOFTWARE ENGINEER / BACKEND ARCHITECT</text>
+  <text x="44" y="232" class="sans" font-size="15.5" font-weight="400" fill="${p.muted}">C# / ASP.NET Core Clean Architecture, PostgreSQL, Constraint Solving, Applied AI</text>
 
   <!-- Inverted Monolith CTA Bar -->
-  <g transform="translate(44, 314)">
+  <g transform="translate(44, 260)">
     <rect x="0" y="0" width="470" height="40" fill="${p.invBg}" />
     <text x="18" y="24.5" class="mono" font-size="11.5" font-weight="700" fill="${p.invFg}" letter-spacing="1.4">ENTER 3D EXHIBITION ↗</text>
     <text x="452" y="24.5" text-anchor="end" class="mono" font-size="10.5" fill="${p.invFg}" opacity="0.72" letter-spacing="0.4">phuctran1501.github.io/my-profile</text>
   </g>
 
   <!-- Right Column: Parametric 3D Torus-Knot Lattice -->
-  ${generateTorusKnotSVG(948, 198, 49, p)}
+  ${generateTorusKnotSVG(948, 174, 47, p)}
 
   <!-- Bottom Telemetry -->
   <line x1="44" y1="${H - 36}" x2="${W - 44}" y2="${H - 36}" stroke="${p.hairline}" stroke-width="1" />
-  <text x="44" y="${H - 16}" class="mono" font-size="9.5" fill="${p.subtle}" letter-spacing="1.2">LIGHT / DARK MONOCHROME POLARITY</text>
-  <text x="${W - 44}" y="${H - 16}" text-anchor="end" class="mono" font-size="9.5" fill="${p.subtle}" letter-spacing="1.2">TORUS-KNOT LATTICE · 64 VERTICES · 60 FPS</text>
+  <text x="44" y="${H - 16}" class="mono" font-size="9.5" fill="${p.subtle}" letter-spacing="1.2">10.0452°N 105.7469°E</text>
+  <text x="${W - 44}" y="${H - 16}" text-anchor="end" class="mono" font-size="9.5" fill="${p.subtle}" letter-spacing="1.2">TORUS-KNOT LATTICE — 64 VERTICES — 60 FPS</text>
 </svg>
 `;
 }
 
 // ---------------------------------------------------------------------------
-// 2. SIGNAL & STACK PLATE (1200 x 330) — CQRS Pipeline + 4-Column Stack Grid
+// 2. SIGNAL PLATE (1200 x 185) — Pure Animated CQRS Signal Flow
 // ---------------------------------------------------------------------------
 function buildSignal(mode) {
   const p = PALETTES[mode];
   const W = 1200;
-  const H = 330;
+  const H = 185;
 
-  const stackCols = [
-    {
-      label: 'BACKEND',
-      line1: 'C# · .NET 10 · ASP.NET Core',
-      line2: 'NestJS · Node.js · Express',
-    },
-    {
-      label: 'INTERFACE',
-      line1: 'Next.js · React · TypeScript',
-      line2: 'Tailwind · HTML5 · CSS3 · Avalonia UI',
-    },
-    {
-      label: 'DATA &amp; CACHE',
-      line1: 'PostgreSQL · Redis · MongoDB',
-      line2: 'Supabase · Firebase',
-    },
-    {
-      label: 'DELIVERY',
-      line1: 'Docker · OpenAPI · Swagger',
-      line2: 'Postman · Git · GitHub · Electron',
-    },
-  ];
-
-  const colW = (W - 88) / 4;
-  const stackMarkup = stackCols
-    .map((c, idx) => {
-      const x = 44 + idx * colW;
-      const div =
-        idx > 0
-          ? `<line x1="${x}" y1="226" x2="${x}" y2="292" stroke="${p.hairline}" stroke-width="1" />`
-          : '';
-      const tx = idx > 0 ? x + 22 : x;
-      return `
-      ${div}
-      <text x="${tx}" y="238" class="mono" font-size="10.5" font-weight="700" fill="${p.fg}" letter-spacing="1.6">0${idx + 1} · ${c.label}</text>
-      <text x="${tx}" y="264" class="sans" font-size="14" font-weight="600" fill="${p.fg}">${c.line1}</text>
-      <text x="${tx}" y="286" class="sans" font-size="13" fill="${p.muted}">${c.line2}</text>`;
-    })
-    .join('\n');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Architecture Signal Flow &amp; Tech Stack">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Architecture Signal Flow — CQRS Pipeline &amp; Redis Shortcut">
   <defs>
     <style>
       ${FONT_DEFS}
@@ -304,13 +250,8 @@ function buildSignal(mode) {
 
   ${plateFrame(W, H, p, 14)}
 
-  <!-- Header Telemetry -->
-  <text x="44" y="40" class="mono" font-size="11" font-weight="700" fill="${p.fg}" letter-spacing="1.6">02 / 05 · ARCHITECTURE &amp; STACK</text>
-  <text x="${W - 44}" y="40" text-anchor="end" class="mono" font-size="10.5" fill="${p.subtle}" letter-spacing="1.3">CQRS PIPELINE · REDIS SHORTCUT · 23 CORE TECHNOLOGIES</text>
-  <line x1="44" y1="58" x2="${W - 44}" y2="58" stroke="${p.hairline}" stroke-width="1" />
-
   <!-- Signal Flow Diagram -->
-  <g>
+  <g transform="translate(0, -46)">
     <!-- Connectors -->
     <line x1="230" y1="138" x2="296" y2="138" stroke="${p.fg}" stroke-width="1.6" stroke-dasharray="5 5" class="wireFast" />
     <line x1="494" y1="138" x2="560" y2="138" stroke="${p.fg}" stroke-width="1.6" stroke-dasharray="5 5" class="wireFast" />
@@ -344,22 +285,16 @@ function buildSignal(mode) {
 
     <!-- Node 4A: REDIS CACHE -->
     <rect x="882" y="80" width="274" height="52" fill="${p.surface}" stroke="${p.fg}" stroke-width="1.3" />
-    <text x="898" y="102" class="mono" font-size="9" fill="${p.subtle}" letter-spacing="1">SHORTCUT · BYPASS DB</text>
+    <text x="898" y="102" class="mono" font-size="9" fill="${p.subtle}" letter-spacing="1">SHORTCUT / BYPASS DB</text>
     <text x="898" y="121" class="sans" font-size="14" font-weight="800" fill="${p.fg}">REDIS CACHE</text>
     <text x="1140" y="114" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="${p.fg}">1.4ms HIT</text>
 
     <!-- Node 4B: DOMAIN / POSTGRES GIN -->
     <rect x="882" y="144" width="274" height="52" fill="${p.surface}" stroke="${p.strongLine}" stroke-width="1" />
-    <text x="898" y="166" class="mono" font-size="9" fill="${p.subtle}" letter-spacing="1">PERSISTENCE · INDEX</text>
+    <text x="898" y="166" class="mono" font-size="9" fill="${p.subtle}" letter-spacing="1">PERSISTENCE / INDEX</text>
     <text x="898" y="185" class="sans" font-size="14" font-weight="800" fill="${p.fg}">DOMAIN / POSTGRES GIN</text>
     <text x="1140" y="178" text-anchor="end" class="mono" font-size="11.5" fill="${p.muted}">41.8ms</text>
   </g>
-
-  <!-- Horizontal Divider -->
-  <line x1="44" y1="212" x2="${W - 44}" y2="212" stroke="${p.hairline}" stroke-width="1" />
-
-  <!-- 4-Column Swiss Typographic Stack Matrix -->
-  ${stackMarkup}
 </svg>
 `;
 }
@@ -399,7 +334,7 @@ function buildRendVyn(mode) {
   ${plateFrame(W, H, p, 14)}
 
   <!-- Left Content -->
-  <text x="44" y="42" class="mono" font-size="10.5" font-weight="700" fill="${p.fg}" letter-spacing="1.5">BLUEPRINT 00 · IN DEVELOPMENT · 3D COMMERCE</text>
+  <text x="44" y="42" class="mono" font-size="10.5" font-weight="700" fill="${p.fg}" letter-spacing="1.5">IN DEVELOPMENT — 3D COMMERCE</text>
   <line x1="44" y1="58" x2="620" y2="58" stroke="${p.hairline}" stroke-width="1" />
 
   <text x="42" y="132" class="sans" font-size="64" font-weight="900" fill="${p.fg}" letter-spacing="-2.8">RENDVYN</text>
@@ -411,7 +346,7 @@ function buildRendVyn(mode) {
     <rect x="0" y="0" width="212" height="36" fill="${p.invBg}" />
     <text x="106" y="22.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="${p.invFg}" letter-spacing="1.2">OPEN REPOSITORY ↗</text>
   </g>
-  <text x="276" y="250.5" class="mono" font-size="10.5" fill="${p.subtle}" letter-spacing="0.6">360° WEBGL · AI DISCOVERY</text>
+  <text x="276" y="250.5" class="mono" font-size="10.5" fill="${p.subtle}" letter-spacing="0.6">360° WEBGL / AI DISCOVERY</text>
 
   <!-- Right 3D Wireframe Viewport -->
   <g>
@@ -419,7 +354,7 @@ function buildRendVyn(mode) {
     <rect x="657" y="23" width="518" height="244" fill="url(#rvGrid_${mode})" opacity="0.65" />
 
     <text x="676" y="45" class="mono" font-size="9.5" fill="${p.subtle}" letter-spacing="1.2">VIEWPORT // 360° REALTIME</text>
-    <text x="1156" y="45" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="${p.fg}" letter-spacing="1">MESH · 1,240 TRIS</text>
+    <text x="1156" y="45" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="${p.fg}" letter-spacing="1">MESH 1,240 TRIS</text>
 
     <!-- Floor plane isometric diamond -->
     <polygon points="916,184 1044,218 916,252 788,218" fill="none" stroke="${p.strongLine}" stroke-width="1" stroke-dasharray="3 4" />
@@ -427,28 +362,23 @@ function buildRendVyn(mode) {
 
     <!-- Wireframe 3D Architectural Chair -->
     <g class="chair">
-      <!-- Rear/side legs -->
       <line x1="864" y1="186" x2="854" y2="218" stroke="${p.fg}" stroke-width="1.8" stroke-opacity="0.7" />
       <line x1="968" y1="186" x2="978" y2="218" stroke="${p.fg}" stroke-width="1.8" stroke-opacity="0.7" />
       <line x1="916" y1="208" x2="916" y2="236" stroke="${p.fg}" stroke-width="2" />
       <line x1="916" y1="158" x2="916" y2="188" stroke="${p.fg}" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.45" />
 
-      <!-- Seat box wireframe -->
       <polygon points="916,144 970,168 916,192 862,168" fill="${p.bg}" fill-opacity="0.75" stroke="${p.fg}" stroke-width="1.5" />
       <polygon points="862,168 916,192 916,208 862,184" fill="${p.surface}" fill-opacity="0.85" stroke="${p.fg}" stroke-width="1.4" />
       <polygon points="970,168 916,192 916,208 970,184" fill="${p.ghost}" stroke="${p.fg}" stroke-width="1.4" />
 
-      <!-- Backrest shell wireframe -->
       <polygon points="850,104 906,80 916,144 862,168" fill="${p.bg}" fill-opacity="0.7" stroke="${p.fg}" stroke-width="1.5" />
       <polygon points="838,110 850,104 862,168 850,174" fill="${p.ghost}" stroke="${p.fg}" stroke-width="1.3" />
       <polygon points="838,110 894,86 906,80 850,104" fill="${p.surface}" stroke="${p.fg}" stroke-width="1.3" />
 
-      <!-- Internal mesh subdivision lines -->
       <line x1="889" y1="156" x2="943" y2="180" stroke="${p.fg}" stroke-opacity="0.35" stroke-width="0.8" />
       <line x1="889" y1="180" x2="943" y2="156" stroke="${p.fg}" stroke-opacity="0.35" stroke-width="0.8" />
       <line x1="878" y1="92" x2="889" y2="156" stroke="${p.fg}" stroke-opacity="0.3" stroke-width="0.8" />
 
-      <!-- Vertex markers -->
       <circle cx="906" cy="80" r="2.8" fill="${p.fg}" />
       <circle cx="850" cy="104" r="2.5" fill="${p.fg}" />
       <circle cx="970" cy="168" r="2.8" fill="${p.fg}" />
@@ -456,14 +386,11 @@ function buildRendVyn(mode) {
       <circle cx="862" cy="168" r="2.5" fill="${p.fg}" />
     </g>
 
-    <!-- X-Ray bounding corner brackets -->
     <path d="M 792 78 L 792 64 L 806 64 M 1026 64 L 1040 64 L 1040 78 M 792 238 L 792 252 L 806 252 M 1026 252 L 1040 252 L 1040 238" fill="none" stroke="${p.fg}" stroke-width="1.2" stroke-opacity="0.65" />
 
-    <!-- Animated X-Ray Scan Line -->
     <rect class="laser" x="794" y="64" width="244" height="1.6" fill="url(#scanGrad_${mode})" />
 
-    <!-- Bottom corner telemetry -->
-    <text x="676" y="252" class="mono" font-size="9" fill="${p.subtle}">AI MATCH · 98%</text>
+    <text x="676" y="252" class="mono" font-size="9" fill="${p.subtle}">AI MATCH 98%</text>
     <text x="1156" y="252" text-anchor="end" class="mono" font-size="9" fill="${p.subtle}">X:0.42 Y:1.08 Z:0.00</text>
   </g>
 </svg>
@@ -471,9 +398,9 @@ function buildRendVyn(mode) {
 }
 
 // ---------------------------------------------------------------------------
-// 4–7. 2x2 WORK BLUEPRINT CARDS (590 x 250)
+// 4–7. 2x2 WORK CARDS (590 x 250)
 // ---------------------------------------------------------------------------
-function buildWorkCard({ mode, aria, blueprint, title, titleSize = 38, pipeline, footer, schematic }) {
+function buildWorkCard({ mode, aria, subtitle, title, titleSize = 38, pipeline, footer, schematic }) {
   const p = PALETTES[mode];
   const W = 590;
   const H = 250;
@@ -495,8 +422,8 @@ function buildWorkCard({ mode, aria, blueprint, title, titleSize = 38, pipeline,
 
   ${plateFrame(W, H, p, 12)}
 
-  <!-- Top Telemetry -->
-  <text x="32" y="36" class="mono" font-size="9.5" font-weight="700" fill="${p.subtle}" letter-spacing="1.2">${blueprint}</text>
+  <!-- Top Tagline -->
+  <text x="32" y="36" class="mono" font-size="9.5" font-weight="700" fill="${p.subtle}" letter-spacing="1.2">${subtitle}</text>
   <line x1="32" y1="50" x2="${W - 32}" y2="50" stroke="${p.hairline}" stroke-width="1" />
 
   <!-- Top-right Mini Monochrome Schematic -->
@@ -518,21 +445,19 @@ function buildNewsHub(mode) {
   return buildWorkCard({
     mode,
     aria: 'NewsHub — Gemini AI News Aggregator',
-    blueprint: 'BLUEPRINT 01 · GEMINI AI · &lt;350MS TL;DR',
+    subtitle: 'GEMINI AI — &lt;350MS TL;DR',
     title: 'NEWSHUB',
     pipeline: 'INGEST → TOKEN BUCKET → CQRS → GEMINI → POSTGRES GIN',
-    footer: 'C# · ASP.NET CORE · REACT · TS · POSTGRESQL',
+    footer: 'C# / ASP.NET CORE / REACT / TS / POSTGRESQL',
     schematic: (p) => `
       <g transform="translate(414, 68)">
         <rect x="0" y="0" width="144" height="82" fill="${p.surface}" stroke="${p.hairline}" stroke-width="1" />
-        <!-- Digest lines -->
         <rect x="12" y="14" width="66" height="4" fill="${p.fg}" />
         <rect x="12" y="26" width="54" height="3" fill="${p.strongLine}" />
         <rect x="12" y="36" width="60" height="3" fill="${p.strongLine}" />
         <rect x="12" y="46" width="44" height="3" fill="${p.hairline}" />
         <rect x="12" y="60" width="52" height="10" fill="${p.invBg}" />
         <text x="38" y="67.5" text-anchor="middle" class="mono" font-size="6.5" font-weight="700" fill="${p.invFg}">TL;DR</text>
-        <!-- Connected AI node graph -->
         <line x1="92" y1="41" x2="118" y2="22" stroke="${p.strongLine}" stroke-width="1" stroke-dasharray="2 2" class="flowDash" />
         <line x1="92" y1="41" x2="128" y2="41" stroke="${p.fg}" stroke-width="1.2" stroke-dasharray="3 2" class="flowDash" />
         <line x1="92" y1="41" x2="118" y2="60" stroke="${p.strongLine}" stroke-width="1" stroke-dasharray="2 2" class="flowDash" />
@@ -548,11 +473,11 @@ function buildCTUScheduler(mode) {
   return buildWorkCard({
     mode,
     aria: 'CTU-Scheduler — CSP Timetable Solver',
-    blueprint: 'BLUEPRINT 02 · CSP ENGINE · 100+ CTU STUDENTS',
+    subtitle: 'CSP ENGINE — 100+ CTU STUDENTS',
     title: 'CTU-SCHEDULER',
     titleSize: 33,
     pipeline: 'COURSES → MRV HEURISTIC → FORWARD CHECK → 0 CLASHES',
-    footer: 'C# · .NET 10 · AVALONIA UI · CSP BACKTRACKING',
+    footer: 'C# / .NET 10 / AVALONIA UI / CSP BACKTRACKING',
     schematic: (p) => `
       <g transform="translate(414, 68)">
         <rect x="0" y="0" width="144" height="82" fill="${p.surface}" stroke="${p.hairline}" stroke-width="1" />
@@ -564,7 +489,6 @@ function buildCTUScheduler(mode) {
         <text x="54" y="12" text-anchor="middle" class="mono" font-size="6.5" fill="${p.subtle}">T</text>
         <text x="90" y="12" text-anchor="middle" class="mono" font-size="6.5" fill="${p.subtle}">W</text>
         <text x="126" y="12" text-anchor="middle" class="mono" font-size="6.5" fill="${p.subtle}">T</text>
-        <!-- Locked conflict-free course blocks -->
         <rect x="4" y="23" width="28" height="20" fill="${p.invBg}" />
         <rect x="40" y="45" width="28" height="30" fill="${p.bg}" stroke="${p.fg}" stroke-width="1.2" />
         <rect x="76" y="23" width="28" height="26" fill="${p.bg}" stroke="${p.strongLine}" stroke-width="1" />
@@ -578,14 +502,13 @@ function buildSmartHire(mode) {
   return buildWorkCard({
     mode,
     aria: 'SmartHire — ATS Recruitment Platform',
-    blueprint: 'BLUEPRINT 03 · ATS SCORING · SE-PROJECT-CTU',
+    subtitle: 'ATS SCORING — SE-PROJECT-CTU',
     title: 'SMARTHIRE',
     pipeline: 'CV PARSE → TOKENIZER → WEIGHT MATRIX → ATS RANK',
-    footer: 'ASP.NET CORE · REACT · TS · POSTGRESQL · DOCKER',
+    footer: 'ASP.NET CORE / REACT / TS / POSTGRESQL / DOCKER',
     schematic: (p) => `
       <g transform="translate(414, 68)">
         <rect x="0" y="0" width="144" height="82" fill="${p.surface}" stroke="${p.hairline}" stroke-width="1" />
-        <!-- Vector score bars -->
         <rect x="12" y="18" width="54" height="4" fill="${p.hairline}" />
         <rect x="12" y="18" width="49" height="4" fill="${p.fg}" />
         <rect x="12" y="32" width="54" height="4" fill="${p.hairline}" />
@@ -594,7 +517,6 @@ function buildSmartHire(mode) {
         <rect x="12" y="46" width="51" height="4" fill="${p.fg}" />
         <rect x="12" y="60" width="54" height="4" fill="${p.hairline}" />
         <rect x="12" y="60" width="32" height="4" fill="${p.strongLine}" />
-        <!-- Radial monochrome arc 94% -->
         <circle cx="106" cy="41" r="24" fill="none" stroke="${p.hairline}" stroke-width="3.5" />
         <circle cx="106" cy="41" r="24" fill="none" stroke="${p.fg}" stroke-width="3.5" stroke-dasharray="141.7 150.8" transform="rotate(-90 106 41)" />
         <text x="106" y="41" text-anchor="middle" dominant-baseline="central" class="mono" font-size="11" font-weight="700" fill="${p.fg}">94%</text>
@@ -606,10 +528,10 @@ function buildNimdora(mode) {
   return buildWorkCard({
     mode,
     aria: 'Nimdora — Bouton XOR Game AI',
-    blueprint: 'BLUEPRINT 04 · BOUTON XOR · GAME AI',
+    subtitle: 'BOUTON XOR — GAME AI',
     title: 'NIMDORA',
     pipeline: 'PILE VECTOR → BITWISE XOR (P1 ⊕ P2 ⊕ P3) → N-POSITION',
-    footer: 'TYPESCRIPT · COMBINATORIAL GAME THEORY',
+    footer: 'TYPESCRIPT / COMBINATORIAL GAME THEORY',
     schematic: (p) => {
       const rows = [
         ['0', '1', '1'],
@@ -645,18 +567,17 @@ function buildNimdora(mode) {
 }
 
 // ---------------------------------------------------------------------------
-// 8. FOOTER / DIRECT UPLINK (1200 x 190)
+// 8. FOOTER / DIRECT UPLINK (1200 x 165)
 // ---------------------------------------------------------------------------
 function buildFooter(mode) {
   const p = PALETTES[mode];
   const W = 1200;
-  const H = 190;
+  const H = 165;
 
-  // Generate FFT-style harmonic sine path
   const wavePoints = [];
   const startX = 940;
   const span = 216;
-  const midY = 104;
+  const midY = 74;
   for (let i = 0; i <= 48; i++) {
     const t = i / 48;
     const x = startX + t * span;
@@ -666,7 +587,6 @@ function buildFooter(mode) {
   }
   const wavePath = wavePoints.join(' ');
 
-  // Vertical subtle spectrum bars
   const bars = [];
   const heights = [6, 12, 22, 16, 28, 34, 24, 38, 28, 20, 32, 24, 16, 22, 12, 6];
   for (let i = 0; i < heights.length; i++) {
@@ -692,7 +612,7 @@ function buildFooter(mode) {
         0%, 100% { opacity: 0.16; }
         50% { opacity: 0.6; }
       }
-      .wave { transform-origin: 1048px 104px; animation: waveShift 3.2s ease-in-out infinite; }
+      .wave { transform-origin: 1048px 74px; animation: waveShift 3.2s ease-in-out infinite; }
       .fftBar { animation: fftPulse 2.4s ease-in-out infinite; }
     </style>
   </defs>
@@ -701,29 +621,24 @@ function buildFooter(mode) {
 
   <!-- Oversized Ghost Watermark -->
   <g clip-path="url(#footerClip_${mode})">
-    <text x="20" y="136" class="sans" font-size="94" font-weight="900" fill="${p.ghost}" letter-spacing="-3">BACKEND ARCHITECTURE · CLEAN CODE · CAN THO ·</text>
+    <text x="20" y="112" class="sans" font-size="94" font-weight="900" fill="${p.ghost}" letter-spacing="-3">BACKEND ARCHITECTURE / CLEAN CODE / CAN THO /</text>
   </g>
 
-  <!-- Top Telemetry -->
-  <text x="44" y="34" class="mono" font-size="10.5" font-weight="700" fill="${p.fg}" letter-spacing="1.6">05 / 05 · DIRECT UPLINK</text>
-  <text x="${W - 44}" y="34" text-anchor="end" class="mono" font-size="10" fill="${p.subtle}" letter-spacing="1.2">© 2026 PHUCTRAN1501</text>
-  <line x1="44" y1="50" x2="${W - 44}" y2="50" stroke="${p.hairline}" stroke-width="1" />
-
   <!-- Main Email Headline -->
-  <text x="42" y="114" class="sans" font-size="44" font-weight="900" fill="${p.fg}" letter-spacing="-1.6">trantrongphuc1501@gmail.com</text>
+  <text x="42" y="88" class="sans" font-size="44" font-weight="900" fill="${p.fg}" letter-spacing="-1.6">trantrongphuc1501@gmail.com</text>
 
   <!-- Animated FFT / Audio Waveform -->
   <g>
     <line x1="${startX}" y1="${midY}" x2="${startX + span}" y2="${midY}" stroke="${p.hairline}" stroke-width="1" />
     ${bars.join('\n    ')}
     <path class="wave" d="${wavePath}" fill="none" stroke="${p.fg}" stroke-width="1.5" />
-    <text x="${startX + span}" y="${midY + 34}" text-anchor="end" class="mono" font-size="8.5" fill="${p.subtle}" letter-spacing="1">SIGNAL · 64-BIN FFT</text>
+    <text x="${startX + span}" y="${midY + 34}" text-anchor="end" class="mono" font-size="8.5" fill="${p.subtle}" letter-spacing="1">SIGNAL — 64-BIN FFT</text>
   </g>
 
   <!-- Bottom Bar -->
-  <line x1="44" y1="146" x2="${W - 44}" y2="146" stroke="${p.hairline}" stroke-width="1" />
-  <text x="44" y="168" class="mono" font-size="10" fill="${p.muted}" letter-spacing="1.3">OPEN FOR COLLABORATION · 0923521277 · CAN THO, VIETNAM</text>
-  <text x="${W - 44}" y="168" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="${p.fg}" letter-spacing="1.2">GITHUB.COM/PHUCTRAN1501 ↗</text>
+  <line x1="44" y1="122" x2="${W - 44}" y2="122" stroke="${p.hairline}" stroke-width="1" />
+  <text x="44" y="144" class="mono" font-size="10" fill="${p.muted}" letter-spacing="1.3">OPEN FOR COLLABORATION — 0923521277 — CAN THO, VIETNAM</text>
+  <text x="${W - 44}" y="144" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="${p.fg}" letter-spacing="1.2">GITHUB.COM/PHUCTRAN1501 ↗</text>
 </svg>
 `;
 }
