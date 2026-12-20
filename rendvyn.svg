@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-label="RendVyn — AI-Powered 3D Furniture Marketplace">
+  <defs>
+    <pattern id="studioGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ECEEF2" stroke-width="1" />
+    </pattern>
+    <linearGradient id="aiLaser" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes scanSweep {
+        0%, 100% { transform: translateY(0px); opacity: 0.9; }
+        50% { transform: translateY(182px); opacity: 0.45; }
+      }
+      @keyframes chairHover {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      .laser { animation: scanSweep 3.4s ease-in-out infinite; }
+      .chair { animation: chairHover 4.2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  
+  <rect x="1" y="1" width="1198" height="368" rx="22" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5" />
+
+  
+  <rect x="48" y="42" width="244" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" />
+  <circle cx="65" cy="56" r="3.8" fill="#2563EB" />
+  <text x="176" y="60" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1D4ED8" letter-spacing="0.8">IN DEVELOPMENT · E-COMMERCE</text>
+
+  <text x="48" y="124" class="sans" font-size="52" font-weight="800" fill="#09090B" letter-spacing="-1.6">RendVyn</text>
+  <text x="48" y="158" class="sans" font-size="20" font-weight="600" fill="#2563EB">AI-Powered 3D Furniture Marketplace</text>
+
+  <text x="48" y="196" class="sans" font-size="15.5" fill="#52525B">A next-generation furniture e-commerce web platform blending</text>
+  <text x="48" y="219" class="sans" font-size="15.5" fill="#52525B">interactive 3D product showcases with AI-driven style discovery.</text>
+
+  
+  <g transform="translate(48, 244)">
+    <rect x="0" y="0" width="144" height="30" rx="8" fill="#F8F8FA" stroke="#E4E4E7" />
+    <text x="72" y="19" text-anchor="middle" class="mono" font-size="11.5" fill="#27272A">3D Product View</text>
+
+    <rect x="154" y="0" width="118" height="30" rx="8" fill="#F8F8FA" stroke="#E4E4E7" />
+    <text x="213" y="19" text-anchor="middle" class="mono" font-size="11.5" fill="#27272A">AI Discovery</text>
+
+    <rect x="282" y="0" width="132" height="30" rx="8" fill="#F8F8FA" stroke="#E4E4E7" />
+    <text x="348" y="19" text-anchor="middle" class="mono" font-size="11.5" fill="#27272A">Web Commerce</text>
+  </g>
+
+  
+  <rect x="48" y="298" width="218" height="40" rx="20" fill="#09090B" />
+  <text x="157" y="322.5" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#FFFFFF">View Repository  ↗</text>
+
+  
+  <g>
+    <rect x="634" y="24" width="542" height="322" rx="16" fill="#F8F8FA" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="635" y="25" width="540" height="320" rx="15" fill="url(#studioGrid)" />
+
+    
+    <text x="656" y="50" class="mono" font-size="10.5" fill="#71717A" letter-spacing="1">VIEWPORT // 360° REALTIME</text>
+    <text x="1154" y="50" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">AI SPATIAL READY</text>
+
+    
+    <polygon points="905,212 1035,256 905,300 775,256" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.2" stroke-dasharray="4 4" />
+    <ellipse cx="905" cy="264" rx="86" ry="20" fill="#09090B" fill-opacity="0.07" />
+
+    
+    <g class="chair">
+      
+      <line x1="852" y1="224" x2="844" y2="256" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="958" y1="224" x2="966" y2="256" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" />
+      <line x1="905" y1="250" x2="905" y2="278" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round" />
+      
+      <polygon points="905,176 960,204 905,232 850,204" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" />
+      <polygon points="850,204 905,232 905,250 850,222" fill="#EFEFF2" stroke="#18181B" stroke-width="1.5" />
+      <polygon points="905,232 960,204 960,222 905,250" fill="#E4E4E7" stroke="#18181B" stroke-width="1.5" />
+      
+      <polygon points="838,136 894,108 905,176 850,204" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6" />
+      <polygon points="826,142 838,136 850,204 838,210" fill="#E4E4E7" stroke="#18181B" stroke-width="1.4" />
+      <polygon points="826,142 882,114 894,108 838,136" fill="#F4F4F6" stroke="#18181B" stroke-width="1.4" />
+      
+      <polygon points="866,184 905,166 942,184 905,204" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+      
+      <circle cx="894" cy="108" r="3" fill="#2563EB" />
+      <circle cx="960" cy="204" r="3" fill="#2563EB" />
+      <circle cx="905" cy="232" r="3.5" fill="#09090B" />
+    </g>
+
+    
+    <path d="M764 102 L764 84 L782 84 M1028 84 L1046 84 L1046 102 M764 268 L764 286 L782 286 M1028 286 L1046 286 L1046 268" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-opacity="0.7" />
+
+    
+    <rect class="laser" x="768" y="92" width="274" height="2" fill="url(#aiLaser)" />
+
+    
+    <rect x="656" y="72" width="136" height="30" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="724" y="91" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#09090B">AI Match · 98%</text>
+
+    <rect x="1018" y="294" width="136" height="30" rx="8" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="1086" y="313" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#2563EB">Interactive 3D</text>
+  </g>
+</svg>
