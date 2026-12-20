@@ -6,7 +6,7 @@
 
 ![Architecture Signal Flow — CQRS Pipeline & Redis Shortcut](assets/signal-light.svg)
 
-<table>
+<table align="center">
   <tr>
     <td width="50%" align="center" valign="top">
       <sub><b>BACKEND</b></sub><br /><br />
