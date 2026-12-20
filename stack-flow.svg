@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="Fullstack Architecture Flow">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes flow {
+        to { stroke-dashoffset: -24; }
+      }
+      .wire { animation: flow 1.6s linear infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="110" rx="18" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5" />
+
+  
+  <line x1="220" y1="56" x2="262" y2="56" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="5 5" class="wire" />
+  <line x1="468" y1="56" x2="510" y2="56" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="5 5" class="wire" />
+  <line x1="712" y1="56" x2="754" y2="56" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="5 5" class="wire" />
+
+  
+  <rect x="22" y="20" width="198" height="72" rx="14" fill="#F8F8FA" stroke="#E4E4E7" stroke-width="1.3" />
+  <text x="40" y="47" class="mono" font-size="11.5" font-weight="700" fill="#71717A" letter-spacing="0.8">INTERFACE</text>
+  <text x="40" y="73" class="sans" font-size="16" font-weight="700" fill="#09090B">Next.js · React · TS</text>
+
+  
+  <rect x="262" y="20" width="206" height="72" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+  <circle cx="448" cy="39" r="4" fill="#2563EB" />
+  <text x="280" y="47" class="mono" font-size="11.5" font-weight="700" fill="#1D4ED8" letter-spacing="0.8">BACKEND CORE</text>
+  <text x="280" y="73" class="sans" font-size="16" font-weight="800" fill="#09090B">C# · .NET 10 · NestJS</text>
+
+  
+  <rect x="510" y="20" width="202" height="72" rx="14" fill="#F8F8FA" stroke="#E4E4E7" stroke-width="1.3" />
+  <text x="528" y="47" class="mono" font-size="11.5" font-weight="700" fill="#71717A" letter-spacing="0.8">DATA &amp; CACHE</text>
+  <text x="528" y="73" class="sans" font-size="16" font-weight="700" fill="#09090B">Postgres · Redis</text>
+
+  
+  <rect x="754" y="20" width="184" height="72" rx="14" fill="#09090B" />
+  <text x="772" y="47" class="mono" font-size="11.5" font-weight="700" fill="#A1A1AA" letter-spacing="0.8">DELIVERY</text>
+  <text x="772" y="73" class="sans" font-size="16" font-weight="700" fill="#FFFFFF">Docker · OpenAPI</text>
+</svg>
