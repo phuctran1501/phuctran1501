@@ -24,7 +24,7 @@
     </td>
     <td width="50%" align="center" valign="top">
       <b>DELIVERY &amp; TOOLING</b><br /><br />
-      <img src="https://skillicons.dev/icons?i=docker,postman,git,github,vscode,electron&theme=light" height="54" alt="Delivery and Tooling Stack" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" height="52" alt="Swagger" />
+      <img src="https://skillicons.dev/icons?i=docker,postman,git,github,vscode,electron&theme=light" height="54" alt="Delivery and Tooling Stack" />
     </td>
   </tr>
 </table>
